@@ -98,7 +98,7 @@ h2 { font-family: var(--nombre); font-weight: 600; font-size: clamp(34px, 5vw, 5
 .proyecto li { padding: 8px 0; border-top: 1px solid var(--line); font-size: 16px; }
 .proyecto li:last-child { border-bottom: 1px solid var(--line); }
 .estado { color: var(--c); }
-.p-hay, .p-proper, .p-chat, .chico { --c: var(--violeta); }
+.p-hay, .p-proper, .p-web, .p-chat, .chico { --c: var(--violeta); }
 .qa { margin: 4px 0 22px; padding-left: 14px; border-left: 1px solid var(--line); }
 .qa .q { color: var(--rojo); margin: 14px 0 6px; }
 .qa .q.sol { color: var(--verde); }
@@ -123,7 +123,7 @@ h2 { font-family: var(--nombre); font-weight: 600; font-size: clamp(34px, 5vw, 5
 .tile.ancho .img { aspect-ratio: 16 / 8; }
 .nota { color: var(--dim); margin-top: 12px; }
 /* Cliente en un celular y panel en una ventana, centrados con el texto */
-.p-hay, .p-proper { align-items: center; grid-template-columns: .85fr 1.15fr; }
+.p-hay, .p-proper, .p-web { align-items: center; grid-template-columns: .85fr 1.15fr; }
 .dispositivos { position: relative; padding: 0 0 46px 0; }
 .ventana, .celu { text-decoration: none; }
 .ventana { display: block; margin-left: 13%; border: 1px solid #2c2c2c; border-radius: 12px; overflow: hidden; background: #111; box-shadow: 0 30px 60px rgba(0,0,0,.6); transition: transform .25s, border-color .25s; }
@@ -152,6 +152,9 @@ h2 { font-family: var(--nombre); font-weight: 600; font-size: clamp(34px, 5vw, 5
 .solapas button:hover { color: var(--ink); }
 .solapas button[aria-selected="true"] { background: var(--violeta); color: #0b0b0b; }
 .solapas button:focus-visible { outline: 2px solid var(--violeta); outline-offset: 2px; }
+/* Con tres solapas, en el celular se achican para entrar en una línea */
+@media (max-width: 480px) { .solapas { max-width: 100%; } .solapas button { padding: 8px 10px; font-size: 10.5px; letter-spacing: .02em; white-space: nowrap; } }
+@media (max-width: 350px) { .solapas { gap: 0; } .solapas button { padding: 7px 7px; font-size: 9.5px; letter-spacing: 0; } }
 .panel-proy { animation: aparecer .45s ease both; }
 @keyframes aparecer { from { opacity: 0; transform: translateY(8px); } }
 @media (prefers-reduced-motion: reduce) { .panel-proy { animation: none; } }
@@ -257,7 +260,7 @@ html:not(.con-historia) [data-quien] { display: none !important; }
   .quien, .proyecto, .chicos { grid-template-columns: 1fr; gap: 28px; }
   .quien .foto { width: 140px; height: 140px; }
   .pasos { grid-template-columns: 1fr 1fr; }
-  .p-hay, .p-proper, .p-dato { grid-template-columns: 1fr; }
+  .p-hay, .p-proper, .p-web, .p-dato { grid-template-columns: 1fr; }
   .ventana { margin-left: 18%; }
   .celu { width: 34%; border-radius: 20px; border-width: 5px; }
   .telefono { width: min(340px, 88vw); height: 640px; }
@@ -319,6 +322,7 @@ html:not(.con-historia) [data-quien] { display: none !important; }
   <div class="solapas mono" role="tablist" aria-label="Tipo de proyecto">
     <button type="button" role="tab" id="tab-ai" aria-controls="panel-ai" aria-selected="true" data-solapa="ai">AI &amp; <span lang="es">Automatizaciones</span><span lang="en">Automation</span></button>
     <button type="button" role="tab" id="tab-datos" aria-controls="panel-datos" aria-selected="false" data-solapa="datos">Data Science</button>
+    <button type="button" role="tab" id="tab-web" aria-controls="panel-web" aria-selected="false" data-solapa="web">Web</button>
   </div>
   <div class="panel-proy" id="panel-ai" role="tabpanel" aria-labelledby="tab-ai">
   <h2><span lang="es">Hechos para clientes reales.</span><span lang="en">Built for real clients.</span></h2>
@@ -511,6 +515,36 @@ html:not(.con-historia) [data-quien] { display: none !important; }
       <div class="demo-links mono">
         <a href="demos/series/" target="_blank" rel="noopener" data-goatcounter-click="demo-series"><span lang="es">Abrir el tablero</span><span lang="en">Open the dashboard</span> ↗</a>
         <span class="nota-demo"><span lang="es">Equipo: Analía Alé, Diego Farfán, Jaime López Garrido, Gabriel Martina, Lucía Pereyra Huertas</span><span lang="en">Team: Analía Alé, Diego Farfán, Jaime López Garrido, Gabriel Martina, Lucía Pereyra Huertas</span></span>
+      </div>
+    </div>
+  </article>
+  </div>
+
+  <div class="panel-proy" id="panel-web" role="tabpanel" aria-labelledby="tab-web" hidden>
+  <h2><span lang="es">Webs para negocios reales.</span><span lang="en">Websites for real businesses.</span></h2>
+
+  <article class="proyecto p-web" id="wingfoil">
+    <div>
+      <div class="estado mono"><span lang="es">Cliente real · publicada</span><span lang="en">Real client · live</span></div>
+      <h3>Patagonia Wingfoil</h3>
+      <p><span lang="es">Escuela de wingfoil en el Lago Nahuel Huapi, Bariloche.</span><span lang="en">Wingfoil school on Lake Nahuel Huapi, Bariloche, Argentina.</span></p>
+      <div class="qa hecho">
+        <div class="q mono"><span lang="es">Qué se hizo</span><span lang="en">What I did</span></div>
+        <ul class="qa-lista"><li><span lang="es"><b>Rediseño completo</b> de la web en una sola página: clases y precios, ubicación con mapa, equipos, quiénes somos e Instagram</span><span lang="en"><b>Full redesign</b> of the website as a single page: classes and prices, location with a map, gear, about and Instagram</span></li><li><span lang="es"><b>Reserva directa por WhatsApp</b> desde cada clase</span><span lang="en"><b>Direct booking via WhatsApp</b> from every class</span></li><li><span lang="es"><b>Identidad visual</b> a partir de la marca: paleta petróleo, crema y lima, y tipografías Saira e Inter</span><span lang="en"><b>Visual identity</b> built from the brand: petrol, cream and lime palette, Saira and Inter typefaces</span></li><li><span lang="es"><b>Movimiento:</b> parallax, cinta animada, aparición al bajar y galería de drone que se arrastra</span><span lang="en"><b>Motion:</b> parallax, animated ticker, scroll reveals and a draggable drone gallery</span></li><li><span lang="es"><b>Versión celular pensada aparte</b> y fotos propias optimizadas en WebP</span><span lang="en"><b>Mobile version designed on its own</b> and the business's own photos optimized as WebP</span></li><li><span lang="es"><b>Iterada en 4 rondas</b> de ajustes y publicada en su dominio</span><span lang="en"><b>Iterated over 4 rounds</b> of changes and published on its own domain</span></li></ul>
+      </div>
+      <div class="stack mono">HTML · CSS · JavaScript · GitHub Pages · Claude Code</div>
+    </div>
+    <div>
+      <div class="dispositivos">
+        <a class="ventana" href="https://patagoniawingfoil.com" data-goatcounter-click="web-wingfoil" target="_blank" rel="noopener" aria-label="Patagonia Wingfoil">
+          <div class="barra"><i></i><i></i><i></i><span class="mono">patagoniawingfoil.com</span></div>
+          <video muted loop playsinline preload="none" poster="video/wingfoil-pc.webp" data-auto><source src="video/wingfoil-pc.webm" type="video/webm"><source src="video/wingfoil-pc.mp4" type="video/mp4"></video><span class="abrir mono"><span lang="es">Abrir la web ↗</span><span lang="en">Open the site ↗</span></span>
+        </a>
+        <a class="celu" href="https://patagoniawingfoil.com" data-goatcounter-click="web-wingfoil-celu" target="_blank" rel="noopener" aria-label="Patagonia Wingfoil en el celular"><video muted loop playsinline preload="none" poster="video/wingfoil-celu.webp" data-auto><source src="video/wingfoil-celu.webm" type="video/webm"><source src="video/wingfoil-celu.mp4" type="video/mp4"></video><span class="abrir mono"><span lang="es">Abrir la web ↗</span><span lang="en">Open the site ↗</span></span></a>
+      </div>
+      <div class="demo-links mono">
+        <a href="https://patagoniawingfoil.com" data-goatcounter-click="web-wingfoil" target="_blank" rel="noopener">patagoniawingfoil.com ↗</a>
+        <span class="nota-demo"><span lang="es">Web real, en línea</span><span lang="en">Real, live website</span></span>
       </div>
     </div>
   </article>
